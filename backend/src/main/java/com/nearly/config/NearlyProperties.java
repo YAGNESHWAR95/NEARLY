@@ -42,6 +42,7 @@ public record NearlyProperties(
             }
             List<String> origins = Arrays.stream(frontendOrigin.split(","))
                     .map(String::trim)
+                    .map(s -> s.replaceAll("/+$", ""))
                     .filter(s -> !s.isEmpty())
                     .toList();
             if (origins.stream().anyMatch("*"::equals)) {

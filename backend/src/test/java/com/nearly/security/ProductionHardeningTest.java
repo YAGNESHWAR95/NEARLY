@@ -8,6 +8,7 @@ import com.nearly.business.BusinessRepository;
 import com.nearly.business.ProductRepository;
 import com.nearly.category.CategoryRepository;
 import com.nearly.config.CollegeDemoSeedInitializer;
+import com.nearly.config.MongoUriValidator;
 import com.nearly.config.NearlyProperties;
 import com.nearly.exception.ApiException;
 import com.nearly.offer.OfferRepository;
@@ -265,5 +266,32 @@ class ProductionHardeningTest {
         verify(offerRepo, times(10)).save(any());
         verify(prodRepo, times(10)).save(any());
         verify(videoRepo, times(8)).save(any());
+    }
+
+    @Test
+    void mongoUriValidatorRejectsPlaceholderHostAndLocalhostInCloudProfilesWithoutLeakingSecrets() {
+        assertThrows(IllegalStateException.class,
+                () -> MongoUriValidator.validateAndSanitize("", true));
+
+        IllegalStateException placeholderEx = assertThrows(IllegalStateException.class,
+                () -> MongoUriValidator.validateAndSanitize(
+                        "mongodb+srv://user:SuperSecretPw123@cluster.mongodb.net/nearly_college_demo", true));
+        assertFalse(placeholderEx.getMessage().contains("SuperSecretPw123"));
+
+        IllegalStateException localEx = assertThrows(IllegalStateException.class,
+                () -> MongoUriValidator.validateAndSanitize("mongodb://localhost:27017/nearly", true));
+        assertFalse(localEx.getMessage().contains("SuperSecretPw123"));
+
+        MongoUriValidator.ValidatedMongoTarget valid = MongoUriValidator.validateAndSanitize(
+                "mongodb+srv://user:SuperSecretPw123@cluster0.example12.mongodb.net/nearly_college_demo?retryWrites=true",
+                true);
+        assertEquals("mongodb+srv", valid.scheme());
+        assertEquals("cluster0.example12.mongodb.net", valid.host());
+        assertEquals("nearly_college_demo", valid.database());
+
+        NearlyProperties.SecurityProps trailingSlashOrigin = new NearlyProperties.SecurityProps(
+                "prod-secret-key-minimum-64-characters-long-verified-test-1234567890",
+                900_000L, 604_800_000L, "https://nearly-eta.vercel.app/", true, "None");
+        assertEquals(java.util.List.of("https://nearly-eta.vercel.app"), trailingSlashOrigin.allowedFrontendOrigins());
     }
 }
