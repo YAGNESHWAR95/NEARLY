@@ -1,0 +1,49 @@
+server:
+  forward-headers-strategy: native
+  shutdown: graceful
+  compression:
+    enabled: true
+    min-response-size: 1024
+
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI}
+
+nearly:
+  seed:
+    enabled: false
+  demo-seed:
+    enabled: ${DEMO_SEED_ENABLED:false}
+  security:
+    jwt-secret: ${JWT_SECRET}
+    frontend-origin: ${FRONTEND_ORIGIN}
+    cookie-secure: ${COOKIE_SECURE:true}
+    cookie-same-site: ${COOKIE_SAME_SITE:None}
+  storage:
+    mode: ${STORAGE_MODE:local}
+    cdn-base-url: ${CDN_BASE_URL:${RENDER_EXTERNAL_URL:}/api/v1/media}
+  rate-limit:
+    enabled: true
+    use-redis: ${RATE_LIMIT_USE_REDIS:false}
+    fail-closed-on-redis-error: ${RATE_LIMIT_FAIL_CLOSED:false}
+  payment:
+    mode: ${PAYMENT_MODE:disabled}
+
+springdoc:
+  api-docs:
+    enabled: ${OPENAPI_ENABLED:false}
+  swagger-ui:
+    enabled: ${OPENAPI_ENABLED:false}
+
+logging:
+  level:
+    root: INFO
+    com.nearly: INFO
+    org.springframework.web: WARN
+    org.springframework.security: WARN
+
+management:
+  endpoint:
+    health:
+      show-details: never

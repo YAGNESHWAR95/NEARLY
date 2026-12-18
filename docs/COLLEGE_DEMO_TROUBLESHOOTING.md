@@ -1,0 +1,14 @@
+# NEARLY — College Demonstration Troubleshooting Guide
+
+| Symptom | Likely Cause | Fix |
+|---|---|---|
+| **First request takes 30–60s or times out (`502` / `504`)** | Render Free tier web service spun down after 15 minutes of inactivity. | Open `https://<render-service>.onrender.com/actuator/health` 1–2 minutes before starting your demo and wait for `{"status":"UP"}`. |
+| **Login succeeds, but hard page refresh logs the user out (`401`)** | Cross-origin refresh cookie rejected between Vercel and Render. | Confirm Render has `COOKIE_SECURE=true`, `COOKIE_SAME_SITE=None`, and `FRONTEND_ORIGIN=https://<your-exact-vercel-domain>` (no trailing slash). |
+| **CORS blocked error in Browser Console** | `FRONTEND_ORIGIN` on Render does not match Vercel URL (or includes preview URL difference). | Copy exact origin from browser address bar (e.g., `https://nearly-demo.vercel.app`) into `FRONTEND_ORIGIN` on Render; comma-separate multiple origins if needed. |
+| **Vercel route `/discover` or `/merchant` gives `404` on reload** | Missing SPA rewrite rules. | Ensure [`vercel.json`](../vercel.json) is committed at the Vercel Root Directory and redeploy. |
+| **Uploaded promotional videos disappear after Render restart** | `STORAGE_MODE=local` stores files in ephemeral container disk (`/app/uploads`). | Expected on Render Free tier. For persistent uploads during demos, configure Cloudflare R2 (`STORAGE_MODE=s3`) using [`COLLEGE_DEMO_DEPLOYMENT_GUIDE.md`](./COLLEGE_DEMO_DEPLOYMENT_GUIDE.md). |
+| **`/discovery/nearby` returns 0 results after clicking another area** | Selected area is outside `Silver` (1 km) / `Gold` (500 m) radius, or `DEMO_SEED_ENABLED` was not enabled on initial boot. | Increase discovery radius to `10 km` or switch back to `Indiranagar 100ft Rd`. If DB is empty, set `DEMO_SEED_ENABLED=true` plus `DEMO_*_PASSWORD` vars on Render and restart once. |
+| **Demo seeder logs "skipping demo account & business seeding"** | `DEMO_SEED_ENABLED=true` was set without `DEMO_CUSTOMER_PASSWORD`, `DEMO_MERCHANT_PASSWORD`, or `DEMO_ADMIN_PASSWORD` (>= 8 chars). | Add all three password env vars (minimum 8 characters) in Render and redeploy once. |
+| **Container crashes / OOM on Render Free tier (512 MB RAM)** | Default JVM max heap exceeded container RAM ceiling. | Verify `JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=70.0` is present in Render environment variables (configured in `render.yaml`). |
+| **Rate limit `429 RATE_LIMITED` triggered during rapid testing** | Single-instance limiter caps auth at 20/min, discovery at 120/min, redemptions/reports at 30/min per IP. | Wait 60 seconds for the sliding window to reset cleanly. |
+| **`Subscription checkout failed: Live payment gateway credentials are not configured`** | Expected behavior when `PAYMENT_MODE=disabled`. | Keep disabled for safety; or for UI demonstration only, set `PAYMENT_MODE=dev-adapter` temporarily with faculty notice that billing is simulated. |

@@ -1,0 +1,145 @@
+/*
+ * NEARLY Design Tokens
+ * Brand identity & semantic tokens centralized for light and dark themes.
+ * All foreground/background pairs are calibrated for WCAG 2.2 AA (>= 4.5:1 text, >= 3:1 UI).
+ */
+
+:root,
+[data-theme='light'] {
+  /* Core Brand Palette */
+  --nearly-midnight: #17283f;
+  --nearly-coral: #ff725e;
+  --nearly-lime: #d8ef79;
+  --nearly-teal: #35a995;
+  --nearly-ivory: #f6f3ea;
+  --nearly-slate: #777f91;
+  --nearly-white: #ffffff;
+
+  /* Surfaces & Text */
+  --color-canvas: var(--nearly-ivory);
+  --color-surface: var(--nearly-white);
+  --color-surface-elevated: #ffffff;
+  --color-surface-muted: #ede9de;
+  --color-text: var(--nearly-midnight);
+  --color-text-muted: #556175;
+  --color-text-inverse: var(--nearly-white);
+
+  /* Borders & Dividers */
+  --color-border: #d9d5ca;
+  --color-border-strong: var(--nearly-slate);
+
+  /* Interactive Brand Accents */
+  --color-primary-action: var(--nearly-coral);
+  --color-primary-action-hover: #f55b45;
+  --color-primary-action-ink: var(--nearly-midnight);
+  --color-coral-ink: #b43827;
+
+  --color-secondary-action: var(--nearly-midnight);
+  --color-secondary-action-hover: #213754;
+  --color-secondary-action-ink: var(--nearly-white);
+
+  --color-discovery-bg: var(--nearly-lime);
+  --color-discovery-ink: var(--nearly-midnight);
+
+  --color-positive-bg: var(--nearly-teal);
+  --color-positive-ink: var(--nearly-midnight);
+  --color-teal-ink: #176b5c;
+
+  /* Semantic Status Tokens (distinct from brand accents) */
+  --color-success: #156248;
+  --color-success-bg: #e8f5ef;
+  --color-success-border: #8ec9b2;
+
+  --color-warning: #7d4e00;
+  --color-warning-bg: #fef5e4;
+  --color-warning-border: #e5ba6b;
+
+  --color-danger: #b42318;
+  --color-danger-bg: #feeceb;
+  --color-danger-border: #f2a39d;
+
+  --color-info: #175cd3;
+  --color-info-bg: #eaf2fe;
+  --color-info-border: #99bef7;
+
+  --color-disabled-bg: #e5e2d8;
+  --color-disabled-text: #596579;
+
+  /* Focus & Scrims */
+  --color-focus-ring: #17283f;
+  --color-scrim: rgba(23, 40, 63, 0.82);
+
+  /* Radii & Elevation */
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-badge: 8px;
+  --shadow-card: 0 1px 2px rgba(23, 40, 63, 0.06), 0 4px 12px rgba(23, 40, 63, 0.04);
+  --shadow-elevated: 0 8px 24px rgba(23, 40, 63, 0.12);
+
+  /* Motion */
+  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  /* Surfaces & Text (Deep Midnight-derived surfaces, never pure black) */
+  --color-canvas: #0e1928;
+  --color-surface: #17283f;
+  --color-surface-elevated: #1e334f;
+  --color-surface-muted: #122033;
+  --color-text: #f6f3ea;
+  --color-text-muted: #b8c2d1;
+  --color-text-inverse: #17283f;
+
+  /* Borders & Dividers */
+  --color-border: #2d425e;
+  --color-border-strong: #6a7b93;
+
+  /* Interactive Brand Accents */
+  --color-primary-action: #ff725e;
+  --color-primary-action-hover: #ff8675;
+  --color-primary-action-ink: #17283f;
+  --color-coral-ink: #ff9585;
+
+  --color-secondary-action: #f6f3ea;
+  --color-secondary-action-hover: #ffffff;
+  --color-secondary-action-ink: #17283f;
+
+  --color-discovery-bg: #d8ef79;
+  --color-discovery-ink: #17283f;
+
+  --color-positive-bg: #35a995;
+  --color-positive-ink: #17283f;
+  --color-teal-ink: #5ed3bf;
+
+  /* Semantic Status Tokens */
+  --color-success: #6ce0b6;
+  --color-success-bg: #12352b;
+  --color-success-border: #2c6d59;
+
+  --color-warning: #f5c469;
+  --color-warning-bg: #352711;
+  --color-warning-border: #7a5923;
+
+  --color-danger: #fca59f;
+  --color-danger-bg: #3b181a;
+  --color-danger-border: #87393d;
+
+  --color-info: #93c0fd;
+  --color-info-bg: #142a48;
+  --color-info-border: #325d99;
+
+  --color-disabled-bg: #22354f;
+  --color-disabled-text: #97a5ba;
+
+  /* Focus & Scrims */
+  --color-focus-ring: #d8ef79;
+  --color-scrim: rgba(14, 25, 40, 0.88);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.18);
+  --shadow-elevated: 0 10px 28px rgba(0, 0, 0, 0.36);
+
+  color-scheme: dark;
+}

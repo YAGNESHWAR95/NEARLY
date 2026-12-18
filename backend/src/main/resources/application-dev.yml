@@ -1,0 +1,12 @@
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://127.0.0.1:27017/nearly_dev}
+
+nearly:
+  seed:
+    enabled: ${NEARLY_DEV_SEED:true}
+  security:
+    cookie-secure: false
+  payment:
+    mode: dev-adapter
