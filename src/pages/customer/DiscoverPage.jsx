@@ -232,9 +232,7 @@ export const DiscoverPage = () => {
           </div>) : null}
       </section>
 
-      {error ? <ErrorState message={error} onRetry={fetchDiscovery}/> : null}
-
-      {loading ? (<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {error ? (<ErrorState message={error} onRetry={fetchDiscovery}/>) : loading ? (<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           <SkeletonCard />
           <SkeletonCard />
           <SkeletonCard />

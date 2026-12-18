@@ -84,11 +84,41 @@ describe('NEARLY Portal Routing, Theme Toggle & Role Guards', () => {
     vi.unstubAllGlobals();
   });
 
-  it('renders DiscoverPage error state when backend is unreachable', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('Network down')));
+  it('renders DiscoverPage error state without empty-filter state when backend is unreachable, then recovers on retry', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('Network down'))
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          items: [],
+          popularBusinesses: [],
+          videos: [],
+          page: 1,
+          hasMore: false,
+          appliedArea: 'Indiranagar 100ft Rd',
+        }),
+      });
+    vi.stubGlobal('fetch', fetchMock);
 
     renderAt('/discover');
     expect(await screen.findByRole('alert')).toHaveTextContent(/Unable to reach the NEARLY server/i);
+    expect(screen.queryByText(/No nearby offers match these filters/i)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Try again/i }));
+    expect(await screen.findByText(/No nearby offers match these filters/i)).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    vi.unstubAllGlobals();
+  });
+
+  it('shows loading skeletons without error or empty state while DiscoverPage request is pending', () => {
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
+
+    const { container } = renderAt('/discover');
+    expect(container.querySelectorAll('.animate-pulse').length).toBe(3);
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.queryByText(/No nearby offers match these filters/i)).not.toBeInTheDocument();
     vi.unstubAllGlobals();
   });
 });
